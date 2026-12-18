@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student Details</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+
+            <h3 class="bg-dark text-white text-center p-3">
+                Edit Student Details
+            </h3>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <input type="text"
+                       class="form-control mb-3"
+                       name="name"
+                       value="{{x.name}}"
+                       placeholder="Enter Student Name">
+
+                <input type="email"
+                       class="form-control mb-3"
+                       name="email"
+                       value="{{x.email}}"
+                       placeholder="Enter Student Email">
+
+                <input type="number"
+                       class="form-control mb-3"
+                       name="age"
+                       value="{{x.age}}"
+                       placeholder="Enter Student Age">
+
+                <select name="gender" class="form-control mb-3">
+
+                    <option value="Male"
+                        {% if x.gender == "Male" %}selected{% endif %}>
+                        Male
+                    </option>
+
+                    <option value="Female"
+                        {% if x.gender == "Female" %}selected{% endif %}>
+                        Female
+                    </option>
+
+                </select>
+
+                <button type="submit" class="btn btn-success w-100">
+                    Update
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
